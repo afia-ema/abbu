@@ -128,7 +128,7 @@ const ROWS=[
 [11,"১০ এর ৪০% / ৫০% : (০১/০৭/২৬ খ্রিঃ তারিখে ইনক্রিমেন্ট ব্যতীত বৃদ্ধি)","r11","p1"],
 [12,"০১/০৭/২৬ খ্রিঃ তারিখ প্রাপ্য মূল বেতন (৩+৯-৮+১১) : (ইনক্রিমেন্ট সহ)","r12"],
 [13,"১০ এর ৩০% / ২৫% : (০১/০৭/২৬ খ্রিঃ তারিখে ইনক্রিমেন্ট ব্যতীত বৃদ্ধি)","r13","p2"],
-[14,"০১/০১/২৭ এ প্রাপ্য মূল বেতন (১২+১৩) : (০১/০৭/২৬ খ্রিঃ তারিখে ৭০% বৃদ্ধি)","r14"],
+[14,"০১/০১/২৭ এ প্রাপ্য মূল বেতন (১২+১৩) : (০১/০৭/২৬ খ্রিঃ তারিখে ৭০% / ৭৫% বৃদ্ধি)","r14"],
 [15,"০১/০৭/২৭ তারিখ এ নির্ধারিত মূল বেতন (ইনক্রিমেন্ট সহ ১০০% বৃদ্ধি)","r15"]];
 $("card").innerHTML=ROWS.map(([n,l,id,x])=>{
  let c;
@@ -145,7 +145,8 @@ const ROWS2=[["ক","প্রাপ্য মূল বেতন (১২-৩) :
 $("card2").innerHTML=ROWS2.map(([n,l,id,x])=>`<div class="row${id=="a8"?" fin":""}"><span class="n">${n}।</span><span class="lb">${l}</span>${x?`<select id="${x}">${opt(x=="sp"?[10,15]:PCT,"%")}</select>`:""}<span class="v" id="${id}"></span></div>`).join("");
 $("mm").innerHTML=[1,2,3,4,5,6].map(v=>`<option value="${v}">${bn("0"+v)}</option>`).join("");$("mm").value=4;
 const MON=["জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
-function setDef(){const g=+$("gr").value,lo=g<=9;$("p1").value=lo?40:50;$("p2").value=lo?30:25;$("sp").value=lo?10:15}
+function setDef(){const g=+$("gr").value,lo=g<=9;$("p1").value=lo?40:50;$("p2").value=lo?30:25;}
+function setSp(){const t=$("sg").value.replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d)),x=t.match(/\d+/);if(!x)return;const g=+x[0];if(g>=1&&g<=20)$("sp").value=g<=9?10:15}
 const OK=g=>!!NEW[g];
 $("gr").innerHTML=Array.from({length:20},(_,i)=>i+1).map(g=>`<option value="${g}"${OK(g)?"":" disabled"}>গ্রেড-${bn(g)}${OK(g)?"":" (তথ্য নেই)"}</option>`).join("");
 function fillPay(){const c=CUR(+$("gr").value);$("pay").innerHTML=c.map((v,i)=>`<option value="${i}">${f(v)}</option>`).join("");$("pay").value=Math.min(2,c.length-1)}
@@ -162,7 +163,8 @@ function calc(){
 $("gr").onchange=()=>{fillPay();setDef();calc()};
 ["pay","inc","p1","p2","mm","hr1","hr2","sp","gh"].forEach(id=>$(id).onchange=calc);
 $("prt").onclick=()=>window.print();
-$("gr").value=10;fillPay();setDef();calc();
+$("sg").oninput=()=>{setSp();calc()};
+$("gr").value=10;fillPay();setDef();setSp();calc();
 </script>
 </body>
 </html>
