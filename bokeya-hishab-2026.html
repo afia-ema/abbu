@@ -146,6 +146,7 @@ $("card2").innerHTML=ROWS2.map(([n,l,id,x])=>`<div class="row${id=="a8"?" fin":"
 $("mm").innerHTML=[1,2,3,4,5,6].map(v=>`<option value="${v}">${bn("0"+v)}</option>`).join("");$("mm").value=4;
 const MON=["জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
 function setDef(){}
+function gnum(v){const x=String(v).replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d)).match(/\d+/);const g=x?+x[0]:0;return g>=1&&g<=20?g:0} 
 function setSp(){const t=$("sg").value.replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d)),x=t.match(/\d+/);if(!x)return;const g=+x[0];if(g<1||g>20)return;const lo=g<=9;$("p1").value=lo?40:50;$("p2").value=lo?30:25;$("sp").value=lo?10:15}
 const OK=g=>!!NEW[g];
 $("gr").innerHTML=Array.from({length:20},(_,i)=>i+1).map(g=>`<option value="${g}"${OK(g)?"":" disabled"}>গ্রেড-${bn(g)}${OK(g)?"":" (তথ্য নেই)"}</option>`).join("");
@@ -160,10 +161,10 @@ function calc(){
  $("mend").textContent=m==1?"":" – "+MON[m-1];
  Object.entries({r3,r4,r5,r6,r7,r8,r9,r10,r11,r12,r13,r14,r15,a1,a2,a3,a4,a5,a6,a7,a8}).forEach(([id,v])=>{const e=$(id);e.textContent=f(v);e.classList.toggle("neg",v<0)});
 }
-$("gr").onchange=()=>{fillPay();setDef();calc()};
+$("gr").onchange=()=>{fillPay();setDef();calc();$("cg").value=bn($("gr").value)};
 ["pay","inc","p1","p2","mm","hr1","hr2","sp","gh"].forEach(id=>$(id).onchange=calc);
 $("prt").onclick=()=>window.print();
-$("sg").oninput=()=>{setSp();calc()};
+$("cg").oninput=()=>{const g=gnum($("cg").value);if(g){$("gr").value=g;fillPay();calc()}};
 $("gr").value=10;fillPay();setDef();setSp();calc();
 </script>
 </body>
