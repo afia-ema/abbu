@@ -164,6 +164,7 @@ function calc(){
 $("gr").onchange=()=>{fillPay();setDef();calc();$("cg").value=bn($("gr").value)};
 ["pay","inc","p1","p2","mm","hr1","hr2","sp","gh"].forEach(id=>$(id).onchange=calc);
 $("prt").onclick=()=>window.print();
+ $("sg").oninput=()=>{setSp();calc()};
 $("cg").oninput=()=>{const g=gnum($("cg").value);if(g){$("gr").value=g;fillPay();calc()}};
 $("gr").value=10;fillPay();setDef();setSp();calc();
 </script>
